@@ -24,7 +24,7 @@ class ImageUrl(BaseModel):
     url: str
 
 class ImageItem(BaseModel):
-    type: Literal['image-url'] = 'image-url'
+    type: Literal['image_url'] = 'image_url'
     image_url: ImageUrl
 
 class MessageRole(str, Enum):
@@ -52,7 +52,7 @@ class UserMessage(Message):
         for item in self.content:
             if item.type == 'text':
                 contents.append(item.text)
-            elif item.type == 'image-url':
+            elif item.type == 'image_url':
                 contents.append(item.image_url.url)
         return '\n'.join(contents)
     

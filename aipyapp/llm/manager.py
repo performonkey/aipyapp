@@ -37,6 +37,7 @@ class GrokClient(OpenAIBaseClient):
 
 class TrustClient(OpenAIBaseClient):
     MODEL = 'auto'
+    kind = 'trust'
 
     @property
     def base_url(self):
